@@ -177,6 +177,7 @@ window.Revisions=(()=>{
   const melody={triste:'triste',alegre:'feliz',enojada:'que transmita enojo'}[compose.mood]||'triste';
   const tool={'sintetizador':'el sintetizador','caja de ritmos':'la caja de ritmos','guitarra eléctrica':'la guitarra eléctrica'}[compose.instrument]||'el sintetizador';
   p.textContent=`Quiero una canción de electropop con una melodía ${melody}, pensada para ${compose.context}. El instrumento que más quiero que se destaque es ${tool}.`;
+  p.style.color='#6F00FF';
   // el texto más largo (enojo) se achica lo justo para que siempre entre en 3 renglones y deje lugar a los íconos
   const fit=()=>{if(current!==id)return;let fs=24;p.style.height='auto';p.style.fontSize=fs+'px';while(fs>16&&p.offsetHeight>96){fs-=1;p.style.fontSize=fs+'px'}};
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
